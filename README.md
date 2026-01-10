@@ -1,4 +1,4 @@
-# BizflyCloud VPC module
+# BizflyCloud Cloud Server module
 
 ## Submodules
 
