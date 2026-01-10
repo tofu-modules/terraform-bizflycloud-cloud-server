@@ -1,30 +1,40 @@
 # BizflyCloud Cloud Server module
 
-## Submodules
+This module help create a Cloud Server on BizflyCloud 
 
-## Development
+## Usage
 
-1. Install `terrform`, `tflint`, `terraform-docs` and `make`
-2. Using make
+```hcl
+module "a_server" {
+  source  = "tofu-modules/cloud-server/bizflycloud"
+  version = "~>0.1.0"
 
+  name              = "your-server-name"
+  ssh_key           = "your-ssh-key"
+  availability_zone = "HN1"
+  instance_category = "premium"
+  instance_type     = "4c_8g"
+  root_disk_type    = "SSD"
+  root_disk_size    = 160
+  network_plan      = "free_bandwidth"
+  billing_plan      = "saving_plan"
+  network_interfaces = {
+    vpc = {
+      name         = "your-network-interface-name"
+      network_id   = "your-vpc-id"
+      firewall_ids = [
+        "your-private-firewall_id",
+      ]
+    }
+  }
+  public_ipv4 = {
+    enabled = true
+    firewall_ids = [
+        "your-public-firewall_id",
+      ]
+  }
+}
 ```
-make help
-```
-
-## Contributing
-
-All code contributions must go through a pull request and approved by a core developer before being merged. 
-This is to ensure proper review of all the code.
-
-Fork the project, create a feature branch, and send a pull request.
-
-If you would like to help take a look at the [list of issues](https://github.com/tofu-modules/terraform-bizflycloud-cloud-server/issues).
-
-## License
-
-This project is released under the MIT License.   
-Copyright © 2026 [Oanh Nguyen](https://github.com/oanhnn)   
-Please see [License File](https://github.com/tofu-modules/terraform-bizflycloud-cloud-server/blob/main/LICENSE) for more information.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -84,3 +94,27 @@ No modules.
 | <a name="output_public_ipv6"></a> [public\_ipv6](#output\_public\_ipv6) | List public IPv6 of server instance. |
 | <a name="output_root_disk"></a> [root\_disk](#output\_root\_disk) | The info of server instance disk. |
 <!-- END_TF_DOCS -->
+
+## Development
+
+1. Install `terrform`, `tflint`, `terraform-docs` and `make`
+2. Using make
+
+```
+make help
+```
+
+## Contributing
+
+All code contributions must go through a pull request and approved by a core developer before being merged. 
+This is to ensure proper review of all the code.
+
+Fork the project, create a feature branch, and send a pull request.
+
+If you would like to help take a look at the [list of issues](https://github.com/tofu-modules/terraform-bizflycloud-cloud-server/issues).
+
+## License
+
+This project is released under the MIT License.   
+Copyright © 2026 [Oanh Nguyen](https://github.com/oanhnn)   
+Please see [License File](https://github.com/tofu-modules/terraform-bizflycloud-cloud-server/blob/main/LICENSE) for more information.
