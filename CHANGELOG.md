@@ -11,6 +11,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!-- New Release notes will be placed here automatically -->
 
 
-## [v0.1.0](https://github.com/tofu-modules/terraform-bizflycloud-cloud-server/releases/tag/v0.1.0) - 2026-01-10
+## [v0.1.0](https://github.com/tofu-modules/terraform-bizflycloud-cloud-server/commits/v0.1.0) - 2026-01-10
 
 The first release
